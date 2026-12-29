@@ -3,6 +3,7 @@ from littleprogams.bruch import Bruch
 
 class TestBruch(unittest.TestCase):
 
+
     def setUp(self):
         # Wird vor JEDEM Test neu ausgeführt
         self.einhalb = Bruch(1, 2)
@@ -14,10 +15,13 @@ class TestBruch(unittest.TestCase):
         self.sechsachtel = Bruch(6, 8)
 
     def test_repr(self):
-        self.assertEqual(repr(self.zweidrittel), "2/3")
+        output = repr(self.zweidrittel) # exercise (zu testendes System ausführen)
+        self.assertEqual(output, "2/3") # verify
+
 
     def test_dezimal(self):
-        self.assertEqual(self.einviertel.get_decimal_representation(), 0.25)
+        erg = self.einviertel.get_decimal_representation() # Ausführen der zu testenden Methode
+        self.assertEqual(erg, 0.25) # Überprüfen ob tatsächliches ERgebnis dem erwarteten Ergebnis entesprich
         self.assertAlmostEqual(self.zweidrittel.get_decimal_representation(), 0.6666, places=3)
 
     def test_add(self):

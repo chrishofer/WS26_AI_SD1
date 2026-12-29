@@ -25,11 +25,14 @@ class Bruch:
             vielfaches = vielfaches + 1
         return vielfaches
 
+
+
     def add(self, other):
         # Über Kreuz multiplizieren: a/b + c/d = (a*d + c*b) / (b*d)
         zaehler = self.zaehler * other.nenner + other.zaehler * self.nenner
         nenner = self.nenner * other.nenner
         return Bruch(zaehler, nenner)
+
 
     def multiply(self, other):
         return Bruch(self.zaehler * other.zaehler, self.nenner * other.nenner)
